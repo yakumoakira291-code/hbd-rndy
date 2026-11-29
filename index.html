@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9e8ef">
+<title>A Little Book For You 🐈</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Playfair+Display:wght@600;700&family=Pacifico&display=swap');
+*{box-sizing:border-box}
+:root{--ink:#674956;--rose:#d9789d;--paper:#fffaf5;--pink:#f8dce8;--deep:#b65f83}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 15%,#fff 0 2%,transparent 3%),linear-gradient(135deg,#fff2f6,#f9f0df,#f0eaff);font-family:Nunito,sans-serif;color:var(--ink);overflow:hidden}
+.decor{position:fixed;font-size:clamp(20px,4vw,35px);opacity:.23;animation:float 7s ease-in-out infinite;pointer-events:none}
+.d1{left:7%;top:10%}.d2{right:9%;top:17%;animation-delay:1s}.d3{left:10%;bottom:14%;animation-delay:2s}.d4{right:8%;bottom:12%;animation-delay:3s}
+@keyframes float{50%{transform:translateY(-15px) rotate(10deg)}}
+.wrap{width:min(94vw,430px);perspective:1400px}
+.book{height:min(78vh,690px);min-height:520px;position:relative;transform-style:preserve-3d}
+.page{position:absolute;inset:0;background:var(--paper);border:1px solid #f2d9e4;border-radius:10px 24px 24px 10px;box-shadow:0 20px 55px #a7788d38;overflow:hidden;padding:clamp(22px,6vw,35px);display:flex;flex-direction:column;justify-content:center;text-align:center;transition:transform .55s cubic-bezier(.2,.75,.25,1),opacity .35s;transform-origin:left center}
+.page:before{content:"";position:absolute;left:13px;top:0;bottom:0;width:1px;background:#f2d9e4}
+.page.hidden{opacity:0;pointer-events:none;transform:rotateY(-22deg) translateX(25px);display:none}
+.page.active{display:flex;animation:enter .45s ease}
+@keyframes enter{from{opacity:.25;transform:rotateY(-10deg) translateX(12px)}to{opacity:1;transform:none}}
+.cover{background:linear-gradient(150deg,#ffeaf2,#fff8e8);border:5px double #e8b5ca}
+.kitty{font-size:clamp(75px,20vw,105px);line-height:1;margin:12px 0;filter:drop-shadow(0 8px 3px #d6a2b244)}
+h1{font-family:Pacifico,cursive;color:var(--rose);font-size:clamp(30px,8vw,43px);font-weight:400;margin:8px 0}
+h2{font-family:"Playfair Display",serif;font-size:clamp(22px,6vw,30px);color:var(--deep);margin:0 0 17px}
+p{font-size:clamp(15px,4vw,17px);line-height:1.85;margin:8px 0}
+.small{font-size:13px;letter-spacing:2px;font-weight:900;color:#b77b95}
+.sticker{font-size:35px;margin:10px}
+.photo-frame{margin:12px auto;width:min(100%,260px);height:260px;border:8px solid white;border-radius:18px;box-shadow:0 6px 25px #bd8ca533;background:linear-gradient(135deg,#ffe8f0,#f4edff);display:grid;place-items:center;color:#b27c96;font-weight:800}
+.photo-frame img{width:100%;height:100%;object-fit:cover;border-radius:9px}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:17px}
+button{font:900 14px Nunito,sans-serif;border:0;border-radius:30px;padding:12px 17px;color:white;background:linear-gradient(135deg,#e58bae,#d8759c);box-shadow:0 6px 15px #d8759c33;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+.counter{font-weight:900;color:#a67891;font-size:13px}
+.progress{height:5px;background:#f3e1e9;border-radius:99px;margin-top:12px;overflow:hidden}
+.bar{height:100%;background:#dc8eae;width:0;transition:width .3s}
+.signature{font-family:Pacifico,cursive;color:#d47c9f;font-size:22px;margin-top:20px}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.fall{position:absolute;top:-25px;animation:fall 4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(650deg);opacity:0}}
+@media(max-height:620px){.book{height:82vh;min-height:450px}.kitty{font-size:70px}p{line-height:1.6}.photo-frame{height:190px;width:190px}}
+</style>
+</head>
+<body>
+<div class="decor d1">🐾</div><div class="decor d2">🌸</div><div class="decor d3">🐈</div><div class="decor d4">✨</div>
+<div id="confetti"></div>
+<div class="wrap">
+<div class="book" id="book">
+<section class="page cover active">
+<div class="small">A LITTLE BOOK MADE JUST FOR YOU</div>
+<div class="kitty">🐈‍⬛🎀</div>
+<h1>For You</h1>
+<p>A tiny book, filled with warm wishes<br>and a few silly cats.</p>
+<div class="sticker">🎂 💌 🐾</div>
+<p style="font-weight:900">Tap “Mulai membaca” untuk membuka.</p>
+</section>
+<section class="page hidden">
+<div class="small">01 · YOUR SPECIAL DAY</div><div class="kitty">🎂🐱</div>
+<h2>Happy Birthday!</h2>
+<p>Selamat ulang tahun, <b>Rindy</b>! Semoga kebahagiaan selalu menyertai perjalanan kamu, di hari ini dan hari-hari berikutnya.</p>
+<p>Hari ini adalah hari yang spesial, jadi semoga kamu bisa menikmati banyak hal kecil yang bikin senyum.</p>
+<div class="sticker">🎉🌷💗</div>
+</section>
+<section class="page hidden">
+<div class="small">02 · A WISH FOR YOU</div><div class="kitty">🐱💐</div>
+<h2>Semoga...</h2>
+<p>Semoga di umur yang baru, hal-hal baik datang satu per satu. Semoga apa yang sedang kamu perjuangkan menemukan jalannya, dan kamu selalu dikelilingi orang-orang yang tulus.</p>
+<p>Semoga kamu tetap punya alasan untuk tertawa, bahkan di hari yang terasa berat.</p>
+<div class="sticker">☁️✨</div>
+</section>
+<section class="page hidden">
+<div class="small">03 · A LITTLE REMINDER</div><div class="kitty">🐾😽</div>
+<h2>Jangan lupa, ya.</h2>
+<p>Jangan terlalu keras sama diri sendiri. Kamu nggak harus selalu kuat atau selalu baik-baik saja.</p>
+<p>Istirahat kalau capek, rayakan hal kecil yang berhasil kamu lewati, dan jangan lupa kalau kamu juga pantas mendapatkan hal-hal baik.</p>
+<div class="sticker">🫶🏻🌸</div>
+</section>
+<section class="page hidden">
+<div class="small">04 · BIRTHDAY CAT</div>
+
+<div class="kitty">🐈🎈</div>
+
+<h2>Pesan dari si kucing</h2>
+
+<p>
+Meow! Hari ini kamu boleh jadi tokoh utama seharian.
+Nggak perlu merasa bersalah kalau mau istirahat,
+makan enak, atau menikmati hal-hal yang kamu suka.
+</p>
+
+<p>
+Anggap aja halaman ini sebagai izin resmi
+dari para kucing untuk bahagia hari ini. 🐾
+</p>
+
+<div class="sticker">😽🎀🍰</div>
+</section>
+</section>
+<section class="page hidden">
+<div class="small">05 · THE LAST PAGE</div><div class="kitty">🐈🐈‍⬛🐈</div>
+<h2>That's all for now!</h2>
+<p>Selamat bertambah umur sekali lagi. Semoga hari ini terasa hangat dan menyenangkan. Jangan lupa bahagia, Rindy! 💗</p>
+<p>Dan sebagai penutup, tiga kucing ini ditugaskan menjaga mood kamu sepanjang hari.</p>
+<div class="signature">With warm wishes ♡</div>
+<div class="sticker">🐾🎀🎂</div>
+</section>
+</div>
+<div class="controls">
+<button id="prev" onclick="move(-1)" disabled>← Sebelumnya</button>
+<span class="counter" id="counter">Cover</span>
+<button id="next" onclick="move(1)">Mulai membaca →</button>
+</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+</div>
+<script>
+const pages=[...document.querySelectorAll('.page')];let current=0;
+const prev=document.getElementById('prev'),next=document.getElementById('next'),counter=document.getElementById('counter'),bar=document.getElementById('bar');
+function showPage(i){
+ pages[current].classList.remove('active');pages[current].classList.add('hidden');
+ current=Math.max(0,Math.min(pages.length-1,i));
+ pages[current].classList.remove('hidden');pages[current].classList.add('active');
+ prev.disabled=current===0;
+ next.textContent=current===pages.length-1?'Ulangi dari cover ↺':current===0?'Mulai membaca →':'Lanjut →';
+ counter.textContent=current===0?'Cover':`Halaman ${current} / ${pages.length-1}`;
+ bar.style.width=(current/(pages.length-1)*100)+'%';
+ if(current===pages.length-1)celebrate();
+}
+function move(d){if(current===pages.length-1&&d===1){showPage(0);return}showPage(current+d)}
+function celebrate(){
+ const icons=['💗','🐾','✨','🌸','🎀','🐱','🎉'];
+ const holder=document.getElementById('confetti');
+ for(let i=0;i<28;i++){const e=document.createElement('span');e.className='fall';e.textContent=icons[Math.floor(Math.random()*icons.length)];e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*1.3+'s';e.style.fontSize=(16+Math.random()*18)+'px';holder.appendChild(e);setTimeout(()=>e.remove(),4500)}
+}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+let startX=0;document.getElementById('book').addEventListener('touchstart',e=>startX=e.changedTouches[0].screenX,{passive:true});
+document.getElementById('book').addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>60)move(dx<0?1:-1)},{passive:true});
+</script>
+</body>
+</html>
